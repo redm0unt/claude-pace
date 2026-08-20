@@ -47,7 +47,8 @@ if (flag("help") !== undefined || flag("h") !== undefined) {
 
 Usage: pace.mjs [options]   (reads the status line JSON payload on stdin)
 
-  --lang=auto|en|ru   interface language           (env CLAUDE_PACE_LANG)
+  --lang=en|ru|auto   interface language, default en (env CLAUDE_PACE_LANG)
+                      "auto" follows the shell locale
   --email=off|short|full
                       show the active account      (env CLAUDE_PACE_EMAIL)
   --compact           render everything on one line (env CLAUDE_PACE_COMPACT=1)
@@ -82,8 +83,13 @@ function detectLang() {
   const raw = process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || "";
   return raw.toLowerCase().startsWith("ru") ? "ru" : "en";
 }
+// English by default rather than locale-detected. A shell locale says what
+// language your dates and sort order are in, not what language you want a
+// developer tool in, and a status line that silently changes wording because
+// of an environment variable is a surprise. Locale detection stays available,
+// but you have to ask for it with --lang=auto.
 const LANG = (() => {
-  const v = opt("lang", "CLAUDE_PACE_LANG", "auto");
+  const v = opt("lang", "CLAUDE_PACE_LANG", "en");
   if (v === "auto") return detectLang();
   return STRINGS[v] ? v : "en";
 })();

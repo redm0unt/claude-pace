@@ -72,7 +72,7 @@ variables. Flags win. Pass any of them straight to the installer:
 
 | Flag | Environment | Default | |
 |---|---|---|---|
-| `--lang=auto\|en\|ru` | `CLAUDE_PACE_LANG` | `auto` | language; `auto` reads `LANG`, falls back to English |
+| `--lang=en\|ru\|auto` | `CLAUDE_PACE_LANG` | `en` | language. `auto` follows the shell locale |
 | `--email=off\|short\|full` | `CLAUDE_PACE_EMAIL` | `off` | show the signed-in account |
 | `--compact` | `CLAUDE_PACE_COMPACT=1` | off | everything on one line |
 | `--basic` | `CLAUDE_PACE_BASIC=1` | off | 16-color palette |

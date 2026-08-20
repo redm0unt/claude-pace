@@ -199,9 +199,17 @@ check("russian labels with --lang=ru", () => {
   has(r.lines[1], "сег");
   has(r.lines[1], "2д 2ч");
 });
-check("locale autodetection follows LANG", () => {
+check("a russian shell locale alone changes nothing", () => {
   const r = run(payload({ weekResetAt: week }), { env: { LANG: "ru_RU.UTF-8" } });
+  has(r.lines[1], "5h ");
+});
+check("--lang=auto opts in to locale detection", () => {
+  const r = run(payload({ weekResetAt: week }), { args: ["--lang=auto"], env: { LANG: "ru_RU.UTF-8" } });
   has(r.lines[1], "5ч ");
+});
+check("--lang=auto still falls back to english", () => {
+  const r = run(payload({ weekResetAt: week }), { args: ["--lang=auto"], env: { LANG: "de_DE.UTF-8" } });
+  has(r.lines[1], "5h ");
 });
 check("an unknown language falls back to english", () => {
   const r = run(payload({ weekResetAt: week }), { args: ["--lang=klingon"] });
