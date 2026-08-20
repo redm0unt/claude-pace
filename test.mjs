@@ -131,7 +131,12 @@ check("a window that began today needs no history", () => {
 });
 
 check("unwritable state renders a question mark", () => {
-  const r = run(payload({ weekResetAt: week }), { state: "/nonexistent-root-xyz/state.json" });
+  // A regular file used as a parent directory fails with ENOTDIR for everyone,
+  // including root — unlike an unwritable path, which CI running as root would
+  // happily create.
+  const blocker = join(TMP, "not-a-directory");
+  writeFileSync(blocker, "");
+  const r = run(payload({ weekResetAt: week }), { state: join(blocker, "state.json") });
   has(r.lines[1], "today ?/");
 });
 
